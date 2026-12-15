@@ -53,10 +53,6 @@ Code style is enforced with [ktlint](https://github.com/JLLeitschuh/ktlint-gradl
 [pre-commit](https://pre-commit.com/) hooks in `.pre-commit-config.yaml` catch trailing whitespace, oversized
 images and merge conflict markers before a commit is made.
 
-## Contributing
-
-Branch from `main`, make the change, and open a pull request. CI must be green before it is merged.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
