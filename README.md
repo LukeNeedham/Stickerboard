@@ -53,6 +53,10 @@ Code style is enforced with [ktlint](https://github.com/JLLeitschuh/ktlint-gradl
 [pre-commit](https://pre-commit.com/) hooks in `.pre-commit-config.yaml` catch trailing whitespace, oversized
 images and merge conflict markers before a commit is made.
 
+## Wishlist
+
+What is wanted next is in the [wishlist](https://github.com/LukeNeedham/Stickerboard/tree/main/wishlist), one Markdown file per idea.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
