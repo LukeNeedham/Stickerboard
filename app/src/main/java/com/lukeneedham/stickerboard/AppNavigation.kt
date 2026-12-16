@@ -12,6 +12,7 @@ import com.lukeneedham.stickerboard.navigation.Route
 import com.lukeneedham.stickerboard.utilities.SetupStatus
 import com.lukeneedham.common.ui.navBackTransition
 import com.lukeneedham.common.ui.navForwardTransition
+import com.lukeneedham.common.ui.navPredictiveBackTransition
 
 /**
  * Owns the back stack and the [NavDisplay]; called only by [Root]. Decides whether to land on onboarding, settings, or
@@ -40,7 +41,7 @@ fun AppNavigation(
 		onBack = { backStack.removeLastOrNull() },
 		transitionSpec = navForwardTransition(),
 		popTransitionSpec = navBackTransition(),
-		predictivePopTransitionSpec = navBackTransition(),
+		predictivePopTransitionSpec = navPredictiveBackTransition(),
 		entryProvider = { key ->
 			val route = key as Route
 			NavEntry(route) {
