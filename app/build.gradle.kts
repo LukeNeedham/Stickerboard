@@ -114,7 +114,7 @@ dependencies {
 	implementation(platform("io.insert-koin:koin-bom:4.2.2"))
 	implementation("io.insert-koin:koin-android")
 	implementation("io.insert-koin:koin-androidx-compose")
-	implementation("com.lukeneedham:common:0.11.0")
+	implementation("com.lukeneedham:common:0.12.0")
 	androidTestImplementation("junit:junit:4.13.2")
 	androidTestImplementation("androidx.test:core:1.6.1")
 	androidTestImplementation("androidx.test.ext:junit:1.2.1")
