@@ -10,8 +10,8 @@ import androidx.compose.ui.graphics.Color
  */
 @Immutable
 data class KeyboardColors(
-	val bg: Color,
-	val fg: Color,
+	val background: Color,
+	val textPrimary: Color,
 	val accent: Color,
 	val onAccent: Color,
 	val pullHandle: Color,
@@ -20,16 +20,16 @@ data class KeyboardColors(
 		// Public, not private, so KeyboardController can look up its IME window's navigation bar color directly -
 		// that's set before onCreateInputView() builds any Compose UI, so it can't be read from AppTheme.
 		val Light = KeyboardColors(
-			bg = Color(0xFFFAFDFC),
-			fg = Color(0xFF2D3131),
+			background = Color(0xFFFAFDFC),
+			textPrimary = Color(0xFF2D3131),
 			accent = Color(0xFF0FA3A2),
 			onAccent = Color(0xFFE6E6E6),
 			pullHandle = Color(0x66888888),
 		)
 
 		val Dark = KeyboardColors(
-			bg = Color(0xFF191C1B),
-			fg = Color(0xFFE0E3E1),
+			background = Color(0xFF191C1B),
+			textPrimary = Color(0xFFE0E3E1),
 			accent = Color(0xFF0FA3A2),
 			onAccent = Color(0xFFE6E6E6),
 			pullHandle = Color(0x66888888),

@@ -9,19 +9,19 @@ import androidx.compose.runtime.Composable
 fun appTextFieldColors(): TextFieldColors {
 	val colors = AppTheme.current.colors
 	return OutlinedTextFieldDefaults.colors(
-		focusedTextColor = colors.onSurface,
-		unfocusedTextColor = colors.onSurface,
-		errorTextColor = colors.onSurface,
+		focusedTextColor = colors.onCard,
+		unfocusedTextColor = colors.onCard,
+		errorTextColor = colors.onCard,
 		cursorColor = colors.accent,
-		errorCursorColor = colors.error,
+		errorCursorColor = colors.failed,
 		focusedBorderColor = colors.accent,
-		unfocusedBorderColor = colors.outline,
-		errorBorderColor = colors.error,
+		unfocusedBorderColor = colors.border,
+		errorBorderColor = colors.failed,
 		focusedLabelColor = colors.accent,
 		unfocusedLabelColor = colors.textMuted,
-		errorLabelColor = colors.error,
+		errorLabelColor = colors.failed,
 		focusedSupportingTextColor = colors.textMuted,
 		unfocusedSupportingTextColor = colors.textMuted,
-		errorSupportingTextColor = colors.error,
+		errorSupportingTextColor = colors.failed,
 	)
 }

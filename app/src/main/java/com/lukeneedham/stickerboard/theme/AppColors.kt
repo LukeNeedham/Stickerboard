@@ -21,19 +21,19 @@ class AppButtonColors(
 class AppColors(
 	/** The page behind everything, and the text and icons on it. */
 	val background: Color,
-	val onBackground: Color,
+	val textPrimary: Color,
 	/** Cards, sheets and dialogs, and the text on them. */
-	val surface: Color,
-	val onSurface: Color,
-	/** The fill behind thumbnails, pack tiles and other boxes on a [surface] or [background]. */
+	val card: Color,
+	val onCard: Color,
+	/** The fill behind thumbnails, pack tiles and other boxes on a [card] or [background]. */
 	val placeholder: Color,
 	/** Secondary text and icons. */
 	val textMuted: Color,
 	/** The brand color: icons, progress and headings. */
 	val accent: Color,
 	/** The border of a text field. */
-	val outline: Color,
-	val error: Color,
+	val border: Color,
+	val failed: Color,
 	/** Warnings (only the shared debug pages show it). */
 	val warning: Color,
 	/** Dims the page behind a sheet. */
@@ -56,50 +56,50 @@ class AppColors(
 	}
 
 	companion object {
-		private fun button(background: Color, content: Color, onSurface: Color) = AppButtonColors(
+		private fun button(background: Color, content: Color, ink: Color) = AppButtonColors(
 			background = background,
 			content = content,
-			disabledBackground = if (background == Color.Transparent) background else onSurface.copy(alpha = 0.12f),
-			disabledContent = onSurface.copy(alpha = 0.38f),
+			disabledBackground = if (background == Color.Transparent) background else ink.copy(alpha = 0.12f),
+			disabledContent = ink.copy(alpha = 0.38f),
 		)
 
-		val Light = Color(0xFF171D1C).let { onSurface ->
+		val Light = Color(0xFF171D1C).let { ink ->
 			AppColors(
 				background = Color(0xFFF4FAF9),
-				onBackground = onSurface,
-				surface = Color(0xFFFFFFFF),
-				onSurface = onSurface,
+				textPrimary = ink,
+				card = Color(0xFFFFFFFF),
+				onCard = ink,
 				placeholder = Color(0xFFDAE5E3),
 				textMuted = Color(0xFF3F4948),
 				accent = Color(0xFF00696C),
-				outline = Color(0xFF6F7978),
-				error = Color(0xFFBA1A1A),
+				border = Color(0xFF6F7978),
+				failed = Color(0xFFBA1A1A),
 				warning = Color(0xFF7D5260),
 				scrim = Color(0x52000000),
-				primaryButton = button(Color(0xFF00696C), Color(0xFFFFFFFF), onSurface),
-				secondaryButton = button(Color(0xFFCCE8E7), Color(0xFF051F1F), onSurface),
-				textButton = button(Color.Transparent, Color(0xFF00696C), onSurface),
-				destructiveButton = button(Color.Transparent, Color(0xFFBA1A1A), onSurface),
+				primaryButton = button(Color(0xFF00696C), Color(0xFFFFFFFF), ink),
+				secondaryButton = button(Color(0xFFCCE8E7), Color(0xFF051F1F), ink),
+				textButton = button(Color.Transparent, Color(0xFF00696C), ink),
+				destructiveButton = button(Color.Transparent, Color(0xFFBA1A1A), ink),
 			)
 		}
 
-		val Dark = Color(0xFFDDE4E2).let { onSurface ->
+		val Dark = Color(0xFFDDE4E2).let { ink ->
 			AppColors(
 				background = Color(0xFF0E1514),
-				onBackground = onSurface,
-				surface = Color(0xFF151C1B),
-				onSurface = onSurface,
+				textPrimary = ink,
+				card = Color(0xFF151C1B),
+				onCard = ink,
 				placeholder = Color(0xFF3F4948),
 				textMuted = Color(0xFFBFC9C7),
 				accent = Color(0xFF83D4D3),
-				outline = Color(0xFF899391),
-				error = Color(0xFFFFB4AB),
+				border = Color(0xFF899391),
+				failed = Color(0xFFFFB4AB),
 				warning = Color(0xFFEFB8C8),
 				scrim = Color(0x52000000),
-				primaryButton = button(Color(0xFF83D4D3), Color(0xFF00373A), onSurface),
-				secondaryButton = button(Color(0xFF324B4B), Color(0xFFCCE8E7), onSurface),
-				textButton = button(Color.Transparent, Color(0xFF83D4D3), onSurface),
-				destructiveButton = button(Color.Transparent, Color(0xFFFFB4AB), onSurface),
+				primaryButton = button(Color(0xFF83D4D3), Color(0xFF00373A), ink),
+				secondaryButton = button(Color(0xFF324B4B), Color(0xFFCCE8E7), ink),
+				textButton = button(Color.Transparent, Color(0xFF83D4D3), ink),
+				destructiveButton = button(Color.Transparent, Color(0xFFFFB4AB), ink),
 			)
 		}
 	}

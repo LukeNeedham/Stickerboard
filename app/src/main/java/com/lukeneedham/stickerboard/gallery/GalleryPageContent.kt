@@ -143,7 +143,7 @@ internal fun GalleryPageContent(
 	Scaffold(
 		modifier = modifier,
 		containerColor = AppTheme.current.colors.background,
-		contentColor = AppTheme.current.colors.onBackground,
+		contentColor = AppTheme.current.colors.textPrimary,
 		topBar = {
 			if (selectedStickers.isNotEmpty()) {
 				SettingsTopBar(
@@ -154,7 +154,7 @@ internal fun GalleryPageContent(
 							Icon(
 								painter = painterResource(R.drawable.ic_delete),
 								contentDescription = stringResource(R.string.delete_button),
-								tint = AppTheme.current.colors.error,
+								tint = AppTheme.current.colors.failed,
 							)
 						}
 					},
@@ -178,7 +178,7 @@ internal fun GalleryPageContent(
 					state = pullToRefreshState,
 					isRefreshing = isRefreshing,
 					modifier = Modifier.align(Alignment.TopCenter),
-					containerColor = AppTheme.current.colors.surface,
+					containerColor = AppTheme.current.colors.card,
 					color = AppTheme.current.colors.accent,
 				)
 			},
@@ -392,7 +392,7 @@ private fun StickerSourceCard(
 				Text(
 					text = stickerDirDisplayName,
 					fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-					color = AppTheme.current.colors.onSurface,
+					color = AppTheme.current.colors.onCard,
 					maxLines = 1,
 					overflow = TextOverflow.Ellipsis,
 					modifier = Modifier.weight(1f, fill = false).padding(start = 10.dp),
@@ -469,7 +469,7 @@ private fun PackListCard(
 			text = stringResource(R.string.gallery_pack_list_heading),
 			fontSize = 18.sp, lineHeight = 24.sp,
 			fontWeight = FontWeight.Bold,
-			color = AppTheme.current.colors.onSurface,
+			color = AppTheme.current.colors.onCard,
 		)
 		Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
 			packs.chunked(PACK_LIST_COLUMNS).forEach { rowPacks ->
@@ -513,7 +513,7 @@ private fun PackTile(pack: PackSummary, onClick: () -> Unit, modifier: Modifier 
 			text = pack.displayName,
 			fontSize = 14.sp, lineHeight = 20.sp,
 			fontWeight = FontWeight.Bold,
-			color = AppTheme.current.colors.onSurface,
+			color = AppTheme.current.colors.onCard,
 			textAlign = TextAlign.Center,
 			maxLines = 2,
 			overflow = TextOverflow.Ellipsis,
@@ -539,7 +539,7 @@ private fun GallerySectionHeader(text: String, onClick: () -> Unit) {
 		Text(
 			text = text,
 			fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-			color = AppTheme.current.colors.onBackground,
+			color = AppTheme.current.colors.textPrimary,
 		)
 		Icon(
 			painter = painterResource(R.drawable.ic_chevron_right),
@@ -749,8 +749,8 @@ private fun StickerPreviewSheet(
 	ModalBottomSheet(
 		onDismissRequest = onDismiss,
 		sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-		containerColor = AppTheme.current.colors.surface,
-		contentColor = AppTheme.current.colors.onSurface,
+		containerColor = AppTheme.current.colors.card,
+		contentColor = AppTheme.current.colors.onCard,
 		scrimColor = AppTheme.current.colors.scrim,
 		dragHandle = { BottomSheetDefaults.DragHandle(color = AppTheme.current.colors.textMuted.copy(alpha = 0.4f)) },
 	) {
@@ -816,7 +816,7 @@ private fun StickerPreviewSheet(
 				Icon(
 					painter = painterResource(R.drawable.ic_delete),
 					contentDescription = stringResource(R.string.delete_sticker_button),
-					tint = AppTheme.current.colors.error,
+					tint = AppTheme.current.colors.failed,
 				)
 			}
 		}
@@ -836,8 +836,8 @@ private fun RenameStickerDialog(
 	val isValid = target != null && (target == sticker || !target.exists())
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		containerColor = AppTheme.current.colors.surface,
-		titleContentColor = AppTheme.current.colors.onSurface,
+		containerColor = AppTheme.current.colors.card,
+		titleContentColor = AppTheme.current.colors.onCard,
 		textContentColor = AppTheme.current.colors.textMuted,
 		title = { Text(stringResource(R.string.rename_sticker_title), fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold) },
 		text = {
@@ -884,8 +884,8 @@ private fun DeleteConfirmationDialog(
 ) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		containerColor = AppTheme.current.colors.surface,
-		titleContentColor = AppTheme.current.colors.onSurface,
+		containerColor = AppTheme.current.colors.card,
+		titleContentColor = AppTheme.current.colors.onCard,
 		textContentColor = AppTheme.current.colors.textMuted,
 		title = { Text(title, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold) },
 		text = { Text(message, fontSize = 14.sp, lineHeight = 20.sp) },
