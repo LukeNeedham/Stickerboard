@@ -1,0 +1,5 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj25Emxq3egWxZeGwcC6",
+  "description": "Moves every inline dependency and plugin version from `app/build.gradle.kts` and `build.gradle.kts` into `gradle/libs.versions.toml`, used through `libs.…` and `alias(libs.plugins.…)`. Versions are unchanged (a move, not an upgrade). Removes the wishlist item `dependencies-to-version-catalog.md`."
+}
