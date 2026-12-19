@@ -21,7 +21,7 @@ object AppTheme {
 }
 
 /**
- * The app's one theme, light or dark as the system is: it provides the [AppColors] of the settings pages, the
+ * The app's one theme, light or dark as the system is: it provides the [AppThemeValues.Colors] of the settings pages, the
  * [KeyboardColors] of the keyboard and the typeface, plus the defaults of the composition (content colour, ripple, text
  * selection) that `MaterialTheme` would otherwise set. Installed at the root of both the keyboard IME's own UI
  * ([com.lukeneedham.stickerboard.keyboard.KeyboardView]) and the settings app's UI ([com.lukeneedham.stickerboard.Root]).
@@ -29,9 +29,10 @@ object AppTheme {
 @Composable
 fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
 	val values = AppThemeValues(
-		colors = if (darkTheme) AppColors.Dark else AppColors.Light,
+		// Only the colours differ between light and dark: the typefaces are the same
+		colors = if (darkTheme) DarkColors else LightColors,
 		keyboardColors = if (darkTheme) KeyboardColors.Dark else KeyboardColors.Light,
-		fontFamily = FontFamily.Default,
+		typefaces = AppThemeValues.Typefaces(body = FontFamily.Default),
 	)
 	val indication = ripple()
 	CompositionLocalProvider(

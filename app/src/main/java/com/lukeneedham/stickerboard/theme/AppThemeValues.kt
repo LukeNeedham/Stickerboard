@@ -1,15 +1,68 @@
 package com.lukeneedham.stickerboard.theme
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 
 /**
- * The colours and typeface the whole UI is drawn with. Light and dark are decided in [AppTheme]. There are no text styles:
- * each composable sets its own font size and line height, and only the typeface comes from here.
+ * What the theme holds, in groups: the [colors], the [keyboardColors] and the [typefaces]. Read with `AppTheme.current`, so a colour is
+ * `AppTheme.current.colors.background` and a typeface `AppTheme.current.typefaces.body`. Light and dark are decided in [AppTheme]. There are no
+ * text styles: each composable sets its own font size and line height, and only the typeface comes from here.
  */
 @Immutable
 class AppThemeValues(
-	val colors: AppColors,
+	val colors: Colors,
 	val keyboardColors: KeyboardColors,
-	val fontFamily: FontFamily,
-)
+	val typefaces: Typefaces,
+) {
+	/**
+	 * Every colour the settings pages and everything else that is not the keyboard use, named for where it is used. A palette
+	 * seeded from the app's teal brand color, kept independent of [KeyboardColors] so restyling the settings UI can never change
+	 * how the keyboard looks. Nothing reads a generic slot: a new use gets a new name here.
+	 */
+	@Immutable
+	class Colors(
+		/** The page behind everything, and the text and icons on it. */
+		val background: Color,
+		val textPrimary: Color,
+		/** Cards, sheets and dialogs, and the text on them. */
+		val card: Color,
+		val onCard: Color,
+		/** The fill behind thumbnails, pack tiles and other boxes on a [card] or [background]. */
+		val placeholder: Color,
+		/** Secondary text and icons. */
+		val textMuted: Color,
+		/** The brand color: icons, progress and headings. */
+		val accent: Color,
+		/** The border of a text field. */
+		val border: Color,
+		val failed: Color,
+		/** Warnings (only the shared debug pages show it). */
+		val warning: Color,
+		/** Dims the page behind a sheet. */
+		val scrim: Color,
+
+		/** The main action on a page. */
+		val primaryButton: AppButtonColors,
+		/** Everything else that can be pressed. */
+		val secondaryButton: AppButtonColors,
+		/** A quiet action with no fill. */
+		val textButton: AppButtonColors,
+		/** A quiet action that deletes something. */
+		val destructiveButton: AppButtonColors,
+	) {
+		fun button(style: AppButtonStyle): AppButtonColors = when (style) {
+			AppButtonStyle.Primary -> primaryButton
+			AppButtonStyle.Secondary -> secondaryButton
+			AppButtonStyle.Text -> textButton
+			AppButtonStyle.Destructive -> destructiveButton
+		}
+	}
+
+	/** Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`. */
+	@Immutable
+	class Typefaces(
+		/** All text. */
+		val body: FontFamily,
+	)
+}

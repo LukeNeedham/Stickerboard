@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * Colors used by the keyboard IME's own Compose UI ([com.lukeneedham.stickerboard.keyboard.KeyboardView]) - independent
- * of the [AppColors] the settings pages use, so restyling the settings UI can never change how the keyboard itself
+ * of the [AppThemeValues.Colors] the settings pages use, so restyling the settings UI can never change how the keyboard itself
  * looks.
  */
 @Immutable

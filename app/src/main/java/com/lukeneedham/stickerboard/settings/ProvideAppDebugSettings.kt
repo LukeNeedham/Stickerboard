@@ -24,7 +24,7 @@ fun ProvideAppDebugSettings(content: @Composable () -> Unit) {
 			outline = colors.border,
 			error = colors.failed,
 			warning = colors.warning,
-			fontFamily = theme.fontFamily,
+			fontFamily = theme.typefaces.body,
 		),
 		content = content,
 	)

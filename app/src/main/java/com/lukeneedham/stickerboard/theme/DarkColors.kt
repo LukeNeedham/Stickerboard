@@ -1,0 +1,23 @@
+package com.lukeneedham.stickerboard.theme
+
+import androidx.compose.ui.graphics.Color
+
+internal val DarkColors = Color(0xFFDDE4E2).let { ink ->
+	AppThemeValues.Colors(
+		background = Color(0xFF0E1514),
+		textPrimary = ink,
+		card = Color(0xFF151C1B),
+		onCard = ink,
+		placeholder = Color(0xFF3F4948),
+		textMuted = Color(0xFFBFC9C7),
+		accent = Color(0xFF83D4D3),
+		border = Color(0xFF899391),
+		failed = Color(0xFFFFB4AB),
+		warning = Color(0xFFEFB8C8),
+		scrim = Color(0x52000000),
+		primaryButton = buttonColors(Color(0xFF83D4D3), Color(0xFF00373A), ink),
+		secondaryButton = buttonColors(Color(0xFF324B4B), Color(0xFFCCE8E7), ink),
+		textButton = buttonColors(Color.Transparent, Color(0xFF83D4D3), ink),
+		destructiveButton = buttonColors(Color.Transparent, Color(0xFFFFB4AB), ink),
+	)
+}
