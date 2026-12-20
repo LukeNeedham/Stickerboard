@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 /** The colors of an outlined text field. */
 @Composable
 fun appTextFieldColors(): TextFieldColors {
-	val colors = AppTheme.current.colors
+	val colors = AppTheme.current.colors.app
 	return OutlinedTextFieldDefaults.colors(
 		focusedTextColor = colors.onCard,
 		unfocusedTextColor = colors.onCard,

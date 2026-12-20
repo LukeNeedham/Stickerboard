@@ -39,7 +39,7 @@ fun AppButton(
 	enabled: Boolean = true,
 	compact: Boolean = false,
 ) {
-	val colors = AppTheme.current.colors.button(style)
+	val colors = AppTheme.current.colors.app.button(style)
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
@@ -66,7 +66,7 @@ private fun Preview() {
 	AppTheme {
 		Column(
 			verticalArrangement = Arrangement.spacedBy(8.dp),
-			modifier = Modifier.background(AppTheme.current.colors.background).padding(16.dp),
+			modifier = Modifier.background(AppTheme.current.colors.app.background).padding(16.dp),
 		) {
 			AppButtonStyle.entries.forEach { style ->
 				AppButton(text = style.name, onClick = {}, style = style)

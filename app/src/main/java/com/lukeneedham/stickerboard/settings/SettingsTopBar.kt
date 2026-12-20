@@ -34,16 +34,16 @@ fun SettingsTopBar(
 				Icon(
 					painter = painterResource(R.drawable.ic_back),
 					contentDescription = stringResource(R.string.back_button),
-					tint = AppTheme.current.colors.textPrimary,
+					tint = AppTheme.current.colors.app.textPrimary,
 				)
 			}
 		},
 		actions = actions,
 		colors = TopAppBarDefaults.topAppBarColors(
-			containerColor = AppTheme.current.colors.background,
-			titleContentColor = AppTheme.current.colors.textPrimary,
-			navigationIconContentColor = AppTheme.current.colors.textPrimary,
-			actionIconContentColor = AppTheme.current.colors.textPrimary,
+			containerColor = AppTheme.current.colors.app.background,
+			titleContentColor = AppTheme.current.colors.app.textPrimary,
+			navigationIconContentColor = AppTheme.current.colors.app.textPrimary,
+			actionIconContentColor = AppTheme.current.colors.app.textPrimary,
 		),
 	)
 }

@@ -142,8 +142,8 @@ internal fun GalleryPageContent(
 
 	Scaffold(
 		modifier = modifier,
-		containerColor = AppTheme.current.colors.background,
-		contentColor = AppTheme.current.colors.textPrimary,
+		containerColor = AppTheme.current.colors.app.background,
+		contentColor = AppTheme.current.colors.app.textPrimary,
 		topBar = {
 			if (selectedStickers.isNotEmpty()) {
 				SettingsTopBar(
@@ -154,7 +154,7 @@ internal fun GalleryPageContent(
 							Icon(
 								painter = painterResource(R.drawable.ic_delete),
 								contentDescription = stringResource(R.string.delete_button),
-								tint = AppTheme.current.colors.failed,
+								tint = AppTheme.current.colors.app.failed,
 							)
 						}
 					},
@@ -178,8 +178,8 @@ internal fun GalleryPageContent(
 					state = pullToRefreshState,
 					isRefreshing = isRefreshing,
 					modifier = Modifier.align(Alignment.TopCenter),
-					containerColor = AppTheme.current.colors.card,
-					color = AppTheme.current.colors.accent,
+					containerColor = AppTheme.current.colors.app.card,
+					color = AppTheme.current.colors.app.accent,
 				)
 			},
 		) {
@@ -232,14 +232,14 @@ internal fun GalleryPageContent(
 							modifier = Modifier.fillMaxWidth().padding(vertical = 48.dp),
 							contentAlignment = Alignment.Center,
 						) {
-							CircularProgressIndicator(color = AppTheme.current.colors.accent)
+							CircularProgressIndicator(color = AppTheme.current.colors.app.accent)
 						}
 					}
 				} else if (items.isEmpty()) {
 					item(span = { GridItemSpan(maxLineSpan) }) {
 						Text(
 							text = stringResource(R.string.view_stickers_empty),
-							color = AppTheme.current.colors.textMuted,
+							color = AppTheme.current.colors.app.textMuted,
 							textAlign = TextAlign.Center,
 							modifier = Modifier.fillMaxWidth().padding(32.dp),
 						)
@@ -386,13 +386,13 @@ private fun StickerSourceCard(
 				Icon(
 					painter = painterResource(R.drawable.ic_folder),
 					contentDescription = null,
-					tint = AppTheme.current.colors.accent,
+					tint = AppTheme.current.colors.app.accent,
 					modifier = Modifier.size(22.dp),
 				)
 				Text(
 					text = stickerDirDisplayName,
 					fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-					color = AppTheme.current.colors.onCard,
+					color = AppTheme.current.colors.app.onCard,
 					maxLines = 1,
 					overflow = TextOverflow.Ellipsis,
 					modifier = Modifier.weight(1f, fill = false).padding(start = 10.dp),
@@ -400,7 +400,7 @@ private fun StickerSourceCard(
 				Icon(
 					painter = painterResource(R.drawable.ic_chevron_right),
 					contentDescription = null,
-					tint = AppTheme.current.colors.textMuted,
+					tint = AppTheme.current.colors.app.textMuted,
 					modifier = Modifier.padding(start = 4.dp).size(18.dp),
 				)
 			}
@@ -408,7 +408,7 @@ private fun StickerSourceCard(
 				Icon(
 					painter = painterResource(R.drawable.ic_edit),
 					contentDescription = stringResource(R.string.sticker_source_change_button),
-					tint = AppTheme.current.colors.textMuted,
+					tint = AppTheme.current.colors.app.textMuted,
 					modifier = Modifier.size(20.dp),
 				)
 			}
@@ -418,13 +418,13 @@ private fun StickerSourceCard(
 			Icon(
 				painter = painterResource(R.drawable.ic_recent),
 				contentDescription = null,
-				tint = AppTheme.current.colors.textMuted,
+				tint = AppTheme.current.colors.app.textMuted,
 				modifier = Modifier.size(20.dp),
 			)
 			Text(
 				text = stringResource(R.string.sticker_source_last_refreshed, lastUpdateDate),
 				fontSize = 14.sp, lineHeight = 20.sp,
-				color = AppTheme.current.colors.textMuted,
+				color = AppTheme.current.colors.app.textMuted,
 				modifier = Modifier.weight(1f).padding(start = 8.dp),
 			)
 			if (isRefreshing) {
@@ -432,7 +432,7 @@ private fun StickerSourceCard(
 					CircularProgressIndicator(
 						modifier = Modifier.size(18.dp),
 						strokeWidth = 2.dp,
-						color = AppTheme.current.colors.accent,
+						color = AppTheme.current.colors.app.accent,
 					)
 				}
 			} else {
@@ -440,7 +440,7 @@ private fun StickerSourceCard(
 					Icon(
 						painter = painterResource(R.drawable.ic_refresh),
 						contentDescription = stringResource(R.string.reload_sticker_pack_button),
-						tint = AppTheme.current.colors.textMuted,
+						tint = AppTheme.current.colors.app.textMuted,
 					)
 				}
 			}
@@ -469,7 +469,7 @@ private fun PackListCard(
 			text = stringResource(R.string.gallery_pack_list_heading),
 			fontSize = 18.sp, lineHeight = 24.sp,
 			fontWeight = FontWeight.Bold,
-			color = AppTheme.current.colors.onCard,
+			color = AppTheme.current.colors.app.onCard,
 		)
 		Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
 			packs.chunked(PACK_LIST_COLUMNS).forEach { rowPacks ->
@@ -503,7 +503,7 @@ private fun PackTile(pack: PackSummary, onClick: () -> Unit, modifier: Modifier 
 		modifier = modifier
 			.height(72.dp)
 			.clip(RoundedCornerShape(16.dp))
-			.background(AppTheme.current.colors.placeholder)
+			.background(AppTheme.current.colors.app.placeholder)
 			.clickable(onClick = onClick)
 			.padding(horizontal = 6.dp, vertical = 8.dp),
 		horizontalAlignment = Alignment.CenterHorizontally,
@@ -513,7 +513,7 @@ private fun PackTile(pack: PackSummary, onClick: () -> Unit, modifier: Modifier 
 			text = pack.displayName,
 			fontSize = 14.sp, lineHeight = 20.sp,
 			fontWeight = FontWeight.Bold,
-			color = AppTheme.current.colors.onCard,
+			color = AppTheme.current.colors.app.onCard,
 			textAlign = TextAlign.Center,
 			maxLines = 2,
 			overflow = TextOverflow.Ellipsis,
@@ -521,7 +521,7 @@ private fun PackTile(pack: PackSummary, onClick: () -> Unit, modifier: Modifier 
 		Text(
 			text = stringResource(R.string.gallery_pack_sticker_count, pack.stickerCount),
 			fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium,
-			color = AppTheme.current.colors.textMuted,
+			color = AppTheme.current.colors.app.textMuted,
 		)
 	}
 }
@@ -539,12 +539,12 @@ private fun GallerySectionHeader(text: String, onClick: () -> Unit) {
 		Text(
 			text = text,
 			fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-			color = AppTheme.current.colors.textPrimary,
+			color = AppTheme.current.colors.app.textPrimary,
 		)
 		Icon(
 			painter = painterResource(R.drawable.ic_chevron_right),
 			contentDescription = null,
-			tint = AppTheme.current.colors.textMuted,
+			tint = AppTheme.current.colors.app.textMuted,
 			modifier = Modifier.padding(start = 4.dp).size(18.dp),
 		)
 	}
@@ -555,7 +555,7 @@ private fun GallerySectionEmptyMessage(text: String) {
 	Text(
 		text = text,
 		fontSize = 14.sp, lineHeight = 20.sp,
-		color = AppTheme.current.colors.textMuted,
+		color = AppTheme.current.colors.app.textMuted,
 		modifier = Modifier
 			.fillMaxWidth()
 			.padding(horizontal = 20.dp)
@@ -606,7 +606,7 @@ private fun GalleryStickerCell(
 					if (isSelected) {
 						imageModifier
 							.clip(RoundedCornerShape(10.dp))
-							.border(2.dp, AppTheme.current.colors.accent, RoundedCornerShape(10.dp))
+							.border(2.dp, AppTheme.current.colors.app.accent, RoundedCornerShape(10.dp))
 					} else {
 						imageModifier
 					}
@@ -640,7 +640,7 @@ private fun GalleryStickerCell(
 					.clip(CircleShape)
 					.background(
 						if (isSelected) {
-							AppTheme.current.colors.accent
+							AppTheme.current.colors.app.accent
 						} else {
 							Color.Black.copy(alpha = 0.35f)
 						},
@@ -662,7 +662,7 @@ private fun GalleryStickerCell(
 			CircularProgressIndicator(
 				modifier = Modifier.align(Alignment.Center).size(24.dp),
 				strokeWidth = 2.dp,
-				color = AppTheme.current.colors.accent,
+				color = AppTheme.current.colors.app.accent,
 			)
 		}
 	}
@@ -690,13 +690,13 @@ private fun GalleryAddPhotoCell(onClick: () -> Unit, enabled: Boolean) {
 			modifier = Modifier
 				.size(40.dp)
 				.clip(CircleShape)
-				.background(AppTheme.current.colors.placeholder),
+				.background(AppTheme.current.colors.app.placeholder),
 			contentAlignment = Alignment.Center,
 		) {
 			Icon(
 				painter = painterResource(R.drawable.ic_add),
 				contentDescription = stringResource(R.string.add_photo_content_description),
-				tint = AppTheme.current.colors.textMuted,
+				tint = AppTheme.current.colors.app.textMuted,
 				modifier = Modifier.size(20.dp),
 			)
 		}
@@ -713,13 +713,13 @@ private fun GalleryLoadingCell() {
 			.padding(4.dp)
 			.aspectRatio(1f)
 			.clip(RoundedCornerShape(10.dp))
-			.background(AppTheme.current.colors.placeholder),
+			.background(AppTheme.current.colors.app.placeholder),
 		contentAlignment = Alignment.Center,
 	) {
 		CircularProgressIndicator(
 			modifier = Modifier.size(24.dp),
 			strokeWidth = 2.dp,
-			color = AppTheme.current.colors.accent,
+			color = AppTheme.current.colors.app.accent,
 		)
 	}
 }
@@ -749,10 +749,10 @@ private fun StickerPreviewSheet(
 	ModalBottomSheet(
 		onDismissRequest = onDismiss,
 		sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-		containerColor = AppTheme.current.colors.card,
-		contentColor = AppTheme.current.colors.onCard,
-		scrimColor = AppTheme.current.colors.scrim,
-		dragHandle = { BottomSheetDefaults.DragHandle(color = AppTheme.current.colors.textMuted.copy(alpha = 0.4f)) },
+		containerColor = AppTheme.current.colors.app.card,
+		contentColor = AppTheme.current.colors.app.onCard,
+		scrimColor = AppTheme.current.colors.app.scrim,
+		dragHandle = { BottomSheetDefaults.DragHandle(color = AppTheme.current.colors.app.textMuted.copy(alpha = 0.4f)) },
 	) {
 		Box(modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 20.dp)) {
 			Column(
@@ -763,7 +763,7 @@ private fun StickerPreviewSheet(
 					text = StickerNames.prettifyPackName(current.parentFile?.name.orEmpty()),
 					fontSize = 18.sp, lineHeight = 24.sp,
 					fontWeight = FontWeight.Bold,
-					color = AppTheme.current.colors.accent,
+					color = AppTheme.current.colors.app.accent,
 					maxLines = 1,
 					overflow = TextOverflow.Ellipsis,
 					modifier = Modifier.padding(horizontal = 48.dp),
@@ -772,7 +772,7 @@ private fun StickerPreviewSheet(
 					Text(
 						text = StickerNames.trim(current.name),
 						fontSize = 12.sp, lineHeight = 16.sp,
-						color = AppTheme.current.colors.textMuted,
+						color = AppTheme.current.colors.app.textMuted,
 						maxLines = 1,
 						overflow = TextOverflow.Ellipsis,
 						modifier = Modifier.weight(1f, fill = false),
@@ -782,7 +782,7 @@ private fun StickerPreviewSheet(
 							CircularProgressIndicator(
 								modifier = Modifier.size(16.dp),
 								strokeWidth = 2.dp,
-								color = AppTheme.current.colors.accent,
+								color = AppTheme.current.colors.app.accent,
 							)
 						}
 					} else {
@@ -790,7 +790,7 @@ private fun StickerPreviewSheet(
 							Icon(
 								painter = painterResource(R.drawable.ic_edit),
 								contentDescription = stringResource(R.string.rename_sticker_button),
-								tint = AppTheme.current.colors.textMuted,
+								tint = AppTheme.current.colors.app.textMuted,
 								modifier = Modifier.size(16.dp),
 							)
 						}
@@ -816,7 +816,7 @@ private fun StickerPreviewSheet(
 				Icon(
 					painter = painterResource(R.drawable.ic_delete),
 					contentDescription = stringResource(R.string.delete_sticker_button),
-					tint = AppTheme.current.colors.failed,
+					tint = AppTheme.current.colors.app.failed,
 				)
 			}
 		}
@@ -836,9 +836,9 @@ private fun RenameStickerDialog(
 	val isValid = target != null && (target == sticker || !target.exists())
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		containerColor = AppTheme.current.colors.card,
-		titleContentColor = AppTheme.current.colors.onCard,
-		textContentColor = AppTheme.current.colors.textMuted,
+		containerColor = AppTheme.current.colors.app.card,
+		titleContentColor = AppTheme.current.colors.app.onCard,
+		textContentColor = AppTheme.current.colors.app.textMuted,
 		title = { Text(stringResource(R.string.rename_sticker_title), fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold) },
 		text = {
 			OutlinedTextField(
@@ -884,9 +884,9 @@ private fun DeleteConfirmationDialog(
 ) {
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		containerColor = AppTheme.current.colors.card,
-		titleContentColor = AppTheme.current.colors.onCard,
-		textContentColor = AppTheme.current.colors.textMuted,
+		containerColor = AppTheme.current.colors.app.card,
+		titleContentColor = AppTheme.current.colors.app.onCard,
+		textContentColor = AppTheme.current.colors.app.textMuted,
 		title = { Text(title, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold) },
 		text = { Text(message, fontSize = 14.sp, lineHeight = 20.sp) },
 		confirmButton = {

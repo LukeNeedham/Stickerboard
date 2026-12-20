@@ -21,8 +21,8 @@ object AppTheme {
 }
 
 /**
- * The app's one theme, light or dark as the system is: it provides the [AppThemeValues.Colors] of the settings pages, the
- * [AppThemeValues.KeyboardColors] of the keyboard and the typeface, plus the defaults of the composition (content colour, ripple, text
+ * The app's one theme, light or dark as the system is: it provides the [AppThemeValues.Colors.App] colours of the settings pages, the
+ * [AppThemeValues.Colors.Keyboard] colours of the keyboard and the typeface, plus the defaults of the composition (content colour, ripple, text
  * selection) that `MaterialTheme` would otherwise set. Installed at the root of both the keyboard IME's own UI
  * ([com.lukeneedham.stickerboard.keyboard.KeyboardView]) and the settings app's UI ([com.lukeneedham.stickerboard.Root]).
  */
@@ -31,17 +31,16 @@ fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable ()
 	val values = AppThemeValues(
 		// Only the colours differ between light and dark: the typefaces are the same
 		colors = if (darkTheme) DarkColors else LightColors,
-		keyboardColors = if (darkTheme) DarkKeyboardColors else LightKeyboardColors,
 		typefaces = AppThemeValues.Typefaces(body = FontFamily.Default),
 	)
 	val indication = ripple()
 	CompositionLocalProvider(
 		LocalAppTheme provides values,
-		LocalContentColor provides values.colors.textPrimary,
+		LocalContentColor provides values.colors.app.textPrimary,
 		LocalIndication provides indication,
 		LocalTextSelectionColors provides TextSelectionColors(
-			handleColor = values.colors.accent,
-			backgroundColor = values.colors.accent.copy(alpha = 0.4f),
+			handleColor = values.colors.app.accent,
+			backgroundColor = values.colors.app.accent.copy(alpha = 0.4f),
 		),
 		content = content,
 	)
