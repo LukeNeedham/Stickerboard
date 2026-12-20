@@ -6,15 +6,21 @@ internal val DarkColors = Color(0xFFDDE4E2).let { ink ->
 	AppThemeValues.Colors(
 		app = AppThemeValues.Colors.App(
 			background = Color(0xFF0E1514),
-			textPrimary = ink,
-			card = Color(0xFF151C1B),
-			onCard = ink,
+			text = AppThemeValues.Colors.App.Text(
+				primary = ink,
+				secondary = Color(0xFFBFC9C7),
+			),
+			card = AppThemeValues.Colors.App.Card(
+				background = Color(0xFF151C1B),
+				text = ink,
+			),
 			placeholder = Color(0xFF3F4948),
-			textMuted = Color(0xFFBFC9C7),
 			accent = Color(0xFF83D4D3),
 			border = Color(0xFF899391),
-			failed = Color(0xFFFFB4AB),
-			warning = Color(0xFFEFB8C8),
+			status = AppThemeValues.Colors.App.Status(
+				failed = Color(0xFFFFB4AB),
+				warning = Color(0xFFEFB8C8),
+			),
 			scrim = Color(0x52000000),
 			primaryButton = buttonColors(Color(0xFF83D4D3), Color(0xFF00373A), ink),
 			secondaryButton = buttonColors(Color(0xFF324B4B), Color(0xFFCCE8E7), ink),
@@ -23,9 +29,11 @@ internal val DarkColors = Color(0xFFDDE4E2).let { ink ->
 		),
 		keyboard = AppThemeValues.Colors.Keyboard(
 			background = Color(0xFF191C1B),
-			textPrimary = Color(0xFFE0E3E1),
-			accent = Color(0xFF0FA3A2),
-			onAccent = Color(0xFFE6E6E6),
+			text = Color(0xFFE0E3E1),
+			accent = AppThemeValues.Colors.Keyboard.Accent(
+				background = Color(0xFF0FA3A2),
+				text = Color(0xFFE6E6E6),
+			),
 			pullHandle = Color(0x66888888),
 		),
 	)

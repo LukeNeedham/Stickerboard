@@ -305,7 +305,7 @@ private fun StatusBanner(message: String, modifier: Modifier = Modifier) {
 	Box(
 		modifier
 			.clip(RoundedCornerShape(16.dp))
-			.background(AppTheme.current.colors.keyboard.accent)
+			.background(AppTheme.current.colors.keyboard.accent.background)
 			.padding(
 				horizontal = 16.dp,
 				vertical = 10.dp,
@@ -313,7 +313,7 @@ private fun StatusBanner(message: String, modifier: Modifier = Modifier) {
 	) {
 		BasicText(
 			text = message,
-			style = TextStyle(color = AppTheme.current.colors.keyboard.onAccent, fontSize = 16.sp),
+			style = TextStyle(color = AppTheme.current.colors.keyboard.accent.text, fontSize = 16.sp),
 		)
 	}
 }
@@ -431,7 +431,7 @@ private fun CircleIconButton(
 		Image(
 			painter = painterResource(iconRes),
 			contentDescription = contentDescription,
-			colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.textPrimary),
+			colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.text),
 			modifier = Modifier.fillMaxSize(),
 		)
 	}
@@ -483,7 +483,7 @@ private fun NavIconButton(
 			Image(
 				painter = painterResource(R.drawable.ic_recent),
 				contentDescription = stringResource(R.string.pack_icon),
-				colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.textPrimary),
+				colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.text),
 				modifier = Modifier.fillMaxSize(),
 			)
 		}
@@ -560,7 +560,7 @@ private fun SectionHeader(text: String) {
 	BasicText(
 		text = text,
 		style = TextStyle(
-			color = AppTheme.current.colors.keyboard.textPrimary,
+			color = AppTheme.current.colors.keyboard.text,
 			fontSize = 16.sp, // the keyboard's standard body text size, also used elsewhere in this file
 			fontWeight = FontWeight.Bold,
 		),
@@ -578,7 +578,7 @@ private fun SectionHeader(text: String) {
 private fun SectionEmptyMessage(text: String) {
 	BasicText(
 		text = text,
-		style = TextStyle(color = AppTheme.current.colors.keyboard.textPrimary, fontSize = 16.sp),
+		style = TextStyle(color = AppTheme.current.colors.keyboard.text, fontSize = 16.sp),
 		modifier = Modifier
 			.fillMaxWidth()
 			.alpha(0.6f)
@@ -682,7 +682,7 @@ private fun SearchQueryBar(query: String) {
 	) {
 		BasicText(
 			text = query,
-			style = TextStyle(color = AppTheme.current.colors.keyboard.textPrimary, fontSize = 16.sp),
+			style = TextStyle(color = AppTheme.current.colors.keyboard.text, fontSize = 16.sp),
 		)
 		Box(
 			Modifier
@@ -690,7 +690,7 @@ private fun SearchQueryBar(query: String) {
 				.width(2.dp)
 				.height(20.dp)
 				.alpha(if (cursorVisible) 1f else 0f)
-				.background(AppTheme.current.colors.keyboard.textPrimary),
+				.background(AppTheme.current.colors.keyboard.text),
 		)
 	}
 }
@@ -781,13 +781,13 @@ private fun QwertyKey(
 			Image(
 				painter = painterResource(iconRes),
 				contentDescription = contentDescription,
-				colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.textPrimary),
+				colorFilter = ColorFilter.tint(AppTheme.current.colors.keyboard.text),
 				modifier = Modifier.size(20.dp),
 			)
 		} else if (text != null) {
 			BasicText(
 				text = text,
-				style = TextStyle(color = AppTheme.current.colors.keyboard.textPrimary, fontSize = 16.sp),
+				style = TextStyle(color = AppTheme.current.colors.keyboard.text, fontSize = 16.sp),
 			)
 		}
 	}
@@ -810,7 +810,7 @@ private fun PreviewContent(sticker: File, onSend: () -> Unit) {
 			BasicText(
 				text = StickerNames.prettifyPackName(sticker.parent?.split('/')?.last() ?: ""),
 				style = TextStyle(
-					color = AppTheme.current.colors.keyboard.accent,
+					color = AppTheme.current.colors.keyboard.accent.background,
 					fontWeight = FontWeight.Bold,
 					fontSize = 20.sp, // subheading size
 				),
@@ -819,7 +819,7 @@ private fun PreviewContent(sticker: File, onSend: () -> Unit) {
 			)
 			BasicText(
 				text = StickerNames.trim(sticker.name),
-				style = TextStyle(color = AppTheme.current.colors.keyboard.textPrimary, fontSize = 10.sp), // tiny caption size
+				style = TextStyle(color = AppTheme.current.colors.keyboard.text, fontSize = 10.sp), // tiny caption size
 				maxLines = 1,
 				overflow = TextOverflow.Ellipsis,
 				modifier = Modifier.alpha(0.6f),

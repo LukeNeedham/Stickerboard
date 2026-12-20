@@ -66,7 +66,7 @@ internal fun ShareImportPageContent(
 	Scaffold(
 		modifier = modifier,
 		containerColor = AppTheme.current.colors.app.background,
-		contentColor = AppTheme.current.colors.app.textPrimary,
+		contentColor = AppTheme.current.colors.app.text.primary,
 		topBar = {
 			SettingsTopBar(title = stringResource(R.string.share_import_heading), onBack = onBack)
 		},
@@ -83,7 +83,7 @@ internal fun ShareImportPageContent(
 			Text(
 				text = stringResource(R.string.share_import_prompt),
 				fontSize = 14.sp, lineHeight = 20.sp,
-				color = AppTheme.current.colors.app.textMuted,
+				color = AppTheme.current.colors.app.text.secondary,
 			)
 
 			NewPackRow(
@@ -137,7 +137,7 @@ private fun PackRow(packName: String, onClick: () -> Unit, modifier: Modifier = 
 			Text(
 				text = StickerNames.prettifyPackName(packName),
 				fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-				color = AppTheme.current.colors.app.onCard,
+				color = AppTheme.current.colors.app.card.text,
 				modifier = Modifier.padding(start = 10.dp),
 			)
 		}

@@ -81,7 +81,7 @@ internal fun SettingsPageContent(
 	Scaffold(
 		modifier = modifier,
 		containerColor = AppTheme.current.colors.app.background,
-		contentColor = AppTheme.current.colors.app.textPrimary,
+		contentColor = AppTheme.current.colors.app.text.primary,
 		topBar = {
 			TopAppBar(
 				title = {
@@ -92,9 +92,9 @@ internal fun SettingsPageContent(
 				},
 				colors = TopAppBarDefaults.topAppBarColors(
 					containerColor = AppTheme.current.colors.app.background,
-					titleContentColor = AppTheme.current.colors.app.textPrimary,
-					navigationIconContentColor = AppTheme.current.colors.app.textPrimary,
-					actionIconContentColor = AppTheme.current.colors.app.textPrimary,
+					titleContentColor = AppTheme.current.colors.app.text.primary,
+					navigationIconContentColor = AppTheme.current.colors.app.text.primary,
+					actionIconContentColor = AppTheme.current.colors.app.text.primary,
 				),
 			)
 		},
@@ -127,7 +127,7 @@ internal fun SettingsCard(
 	Card(
 		modifier = modifier.fillMaxWidth(),
 		shape = RoundedCornerShape(24.dp),
-		colors = CardDefaults.cardColors(containerColor = AppTheme.current.colors.app.card, contentColor = AppTheme.current.colors.app.onCard),
+		colors = CardDefaults.cardColors(containerColor = AppTheme.current.colors.app.card.background, contentColor = AppTheme.current.colors.app.card.text),
 		elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
 	) {
 		Column(
@@ -151,7 +151,7 @@ internal fun CardHeading(iconRes: Int, text: String) {
 		Text(
 			text = text,
 			fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold,
-			color = AppTheme.current.colors.app.onCard,
+			color = AppTheme.current.colors.app.card.text,
 		)
 	}
 }
@@ -161,7 +161,7 @@ internal fun CardBody(text: String) {
 	Text(
 		text = text,
 		fontSize = 14.sp, lineHeight = 20.sp,
-		color = AppTheme.current.colors.app.textMuted,
+		color = AppTheme.current.colors.app.text.secondary,
 	)
 }
 
@@ -194,7 +194,7 @@ private fun EnableKeyboardCard(keyboardEnabled: Boolean, onEnableKeyboard: () ->
 /** Live readout of whether the StickerBoard keyboard is currently enabled in system settings. */
 @Composable
 internal fun KeyboardStatusIndicator(enabled: Boolean) {
-	val color = if (enabled) AppTheme.current.colors.app.accent else AppTheme.current.colors.app.failed
+	val color = if (enabled) AppTheme.current.colors.app.accent else AppTheme.current.colors.app.status.failed
 	val label = stringResource(
 		if (enabled) {
 			R.string.keyboard_status_enabled
@@ -251,7 +251,7 @@ private fun TryItOutMediaBox(media: Uri?, modifier: Modifier = Modifier) {
 			Text(
 				text = stringResource(R.string.try_it_out_placeholder_text),
 				fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium,
-				color = AppTheme.current.colors.app.textMuted,
+				color = AppTheme.current.colors.app.text.secondary,
 				textAlign = TextAlign.Center,
 				modifier = Modifier.padding(horizontal = 4.dp),
 			)
@@ -263,8 +263,8 @@ private fun TryItOutMediaBox(media: Uri?, modifier: Modifier = Modifier) {
 private fun TryItOutInputField(onMediaReceived: (Uri) -> Unit, modifier: Modifier = Modifier) {
 	val hint = stringResource(R.string.try_it_out_hint)
 	val currentOnMediaReceived by rememberUpdatedState(onMediaReceived)
-	val textColor = AppTheme.current.colors.app.onCard.toArgb()
-	val hintColor = AppTheme.current.colors.app.textMuted.toArgb()
+	val textColor = AppTheme.current.colors.app.card.text.toArgb()
+	val hintColor = AppTheme.current.colors.app.text.secondary.toArgb()
 	val backgroundColor = AppTheme.current.colors.app.placeholder.toArgb()
 	val paddingPx = with(LocalDensity.current) { 16.dp.roundToPx() }
 	AndroidView(

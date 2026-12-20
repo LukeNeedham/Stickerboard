@@ -16,14 +16,14 @@ fun ProvideAppDebugSettings(content: @Composable () -> Unit) {
 	ProvideDebugSettings(
 		theme = DebugTheme(
 			background = colors.background,
-			onBackground = colors.textPrimary,
+			onBackground = colors.text.primary,
 			surface = colors.placeholder,
-			onSurface = colors.textMuted,
+			onSurface = colors.text.secondary,
 			primary = colors.primaryButton.background,
 			onPrimary = colors.primaryButton.content,
 			outline = colors.border,
-			error = colors.failed,
-			warning = colors.warning,
+			error = colors.status.failed,
+			warning = colors.status.warning,
 			fontFamily = theme.typefaces.body,
 		),
 		content = content,

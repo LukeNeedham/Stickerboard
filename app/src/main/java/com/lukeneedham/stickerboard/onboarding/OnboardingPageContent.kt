@@ -116,7 +116,7 @@ internal fun OnboardingPageContent(
 		Text(
 			text = stringResource(R.string.onboarding_step_label, pagerState.currentPage + 1, OnboardingPageConstants.PAGE_COUNT),
 			fontSize = 14.sp, lineHeight = 20.sp,
-			color = AppTheme.current.colors.app.textMuted,
+			color = AppTheme.current.colors.app.text.secondary,
 			textAlign = TextAlign.Center,
 			modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
 		)
@@ -215,7 +215,7 @@ private fun OnboardingFolderPage(
 					Text(
 						text = stringResource(R.string.onboarding_folder_loading),
 						fontSize = 14.sp, lineHeight = 20.sp,
-						color = AppTheme.current.colors.app.textMuted,
+						color = AppTheme.current.colors.app.text.secondary,
 					)
 				}
 			} else if (loadedStickerCount != null) {

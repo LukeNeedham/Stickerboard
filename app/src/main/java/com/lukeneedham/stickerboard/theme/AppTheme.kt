@@ -36,7 +36,7 @@ fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable ()
 	val indication = ripple()
 	CompositionLocalProvider(
 		LocalAppTheme provides values,
-		LocalContentColor provides values.colors.app.textPrimary,
+		LocalContentColor provides values.colors.app.text.primary,
 		LocalIndication provides indication,
 		LocalTextSelectionColors provides TextSelectionColors(
 			handleColor = values.colors.app.accent,

@@ -32,24 +32,17 @@ class AppThemeValues(
 		class App(
 			/** The page behind everything, and the text and icons on it. */
 			val background: Color,
-			val textPrimary: Color,
-			/** Cards, sheets and dialogs, and the text on them. */
-			val card: Color,
-			val onCard: Color,
+			val text: Text,
+			val card: Card,
 			/** The fill behind thumbnails, pack tiles and other boxes on a [card] or [background]. */
 			val placeholder: Color,
-			/** Secondary text and icons. */
-			val textMuted: Color,
 			/** The brand color: icons, progress and headings. */
 			val accent: Color,
 			/** The border of a text field. */
 			val border: Color,
-			val failed: Color,
-			/** Warnings (only the shared debug pages show it). */
-			val warning: Color,
+			val status: Status,
 			/** Dims the page behind a sheet. */
 			val scrim: Color,
-
 			/** The main action on a page. */
 			val primaryButton: AppButtonColors,
 			/** Everything else that can be pressed. */
@@ -59,6 +52,27 @@ class AppThemeValues(
 			/** A quiet action that deletes something. */
 			val destructiveButton: AppButtonColors,
 		) {
+			@Immutable
+			data class Text(
+				val primary: Color,
+				/** Secondary text and icons. */
+				val secondary: Color,
+			)
+
+			@Immutable
+			data class Card(
+				/** Cards, sheets and dialogs, and the text on them. */
+				val background: Color,
+				val text: Color,
+			)
+
+			@Immutable
+			data class Status(
+				val failed: Color,
+				/** Warnings (only the shared debug pages show it). */
+				val warning: Color,
+			)
+
 			fun button(style: AppButtonStyle): AppButtonColors = when (style) {
 				AppButtonStyle.Primary -> primaryButton
 				AppButtonStyle.Secondary -> secondaryButton
@@ -74,11 +88,16 @@ class AppThemeValues(
 		@Immutable
 		data class Keyboard(
 			val background: Color,
-			val textPrimary: Color,
-			val accent: Color,
-			val onAccent: Color,
+			val text: Color,
+			val accent: Accent,
 			val pullHandle: Color,
-		)
+		) {
+			@Immutable
+			data class Accent(
+				val background: Color,
+				val text: Color,
+			)
+		}
 	}
 
 	/** Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`. */

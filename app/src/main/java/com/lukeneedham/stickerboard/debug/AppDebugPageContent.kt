@@ -32,7 +32,7 @@ internal fun AppDebugPageContent(
 	Scaffold(
 		modifier = modifier,
 		containerColor = AppTheme.current.colors.app.background,
-		contentColor = AppTheme.current.colors.app.textPrimary,
+		contentColor = AppTheme.current.colors.app.text.primary,
 		topBar = { SettingsTopBar(title = stringResource(R.string.debug_heading), onBack = onBack) },
 	) { innerPadding ->
 		Column(
