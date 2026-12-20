@@ -23,10 +23,10 @@ internal val DarkColors = Color(0xFFDDE4E2).let { ink ->
 			),
 			scrim = Color(0x52000000),
 			button = AppThemeValues.Colors.App.Button(
-				primary = buttonColors(Color(0xFF83D4D3), Color(0xFF00373A), ink),
-				secondary = buttonColors(Color(0xFF324B4B), Color(0xFFCCE8E7), ink),
-				text = buttonColors(Color.Transparent, Color(0xFF83D4D3), ink),
-				destructive = buttonColors(Color.Transparent, Color(0xFFFFB4AB), ink),
+				primary = AppThemeValues.Colors.App.Button.Style.from(Color(0xFF83D4D3), Color(0xFF00373A), ink),
+				secondary = AppThemeValues.Colors.App.Button.Style.from(Color(0xFF324B4B), Color(0xFFCCE8E7), ink),
+				text = AppThemeValues.Colors.App.Button.Style.from(Color.Transparent, Color(0xFF83D4D3), ink),
+				destructive = AppThemeValues.Colors.App.Button.Style.from(Color.Transparent, Color(0xFFFFB4AB), ink),
 			),
 		),
 		keyboard = AppThemeValues.Colors.Keyboard(
