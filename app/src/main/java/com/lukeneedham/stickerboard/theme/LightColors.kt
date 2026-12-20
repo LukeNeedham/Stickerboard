@@ -22,10 +22,32 @@ internal val LightColors = Color(0xFF171D1C).let { ink ->
 				warning = Color(0xFF7D5260),
 			),
 			scrim = Color(0x52000000),
-			primaryButton = buttonColors(Color(0xFF00696C), Color(0xFFFFFFFF), ink),
-			secondaryButton = buttonColors(Color(0xFFCCE8E7), Color(0xFF051F1F), ink),
-			textButton = buttonColors(Color.Transparent, Color(0xFF00696C), ink),
-			destructiveButton = buttonColors(Color.Transparent, Color(0xFFBA1A1A), ink),
+			button = AppThemeValues.Colors.App.Button(
+				primary = AppThemeValues.Colors.App.Button.Style(
+					background = Color(0xFF00696C),
+					content = Color(0xFFFFFFFF),
+					disabledBackground = ink.copy(alpha = 0.12f),
+					disabledContent = ink.copy(alpha = 0.38f),
+				),
+				secondary = AppThemeValues.Colors.App.Button.Style(
+					background = Color(0xFFCCE8E7),
+					content = Color(0xFF051F1F),
+					disabledBackground = ink.copy(alpha = 0.12f),
+					disabledContent = ink.copy(alpha = 0.38f),
+				),
+				text = AppThemeValues.Colors.App.Button.Style(
+					background = Color.Transparent,
+					content = Color(0xFF00696C),
+					disabledBackground = Color.Transparent,
+					disabledContent = ink.copy(alpha = 0.38f),
+				),
+				destructive = AppThemeValues.Colors.App.Button.Style(
+					background = Color.Transparent,
+					content = Color(0xFFBA1A1A),
+					disabledBackground = Color.Transparent,
+					disabledContent = ink.copy(alpha = 0.38f),
+				),
+			),
 		),
 		keyboard = AppThemeValues.Colors.Keyboard(
 			background = Color(0xFFFAFDFC),

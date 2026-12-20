@@ -1,0 +1,10 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj234TYYkr7pnEE7WPzK",
+  "description": "Groups the four button styles of the app colours, as the Theme convention of ci-workflows asks (`docs/app-conventions.md`, *Theme*): colours that belong to the same component are a nested group. Only names and nesting change, no value does.\n\n- `primaryButton`, `secondaryButton`, `textButton` and `destructiveButton` are `button.primary`, `button.secondary`, `button.text` and `button.destructive` (`AppThemeValues.Colors.App.Button`). Each is a `Style`, a class nested in the group (`AppThemeValues.Colors.App.Button.Style`, with `background`, `content`, `disabledBackground` and `disabledContent`), so the top-level `AppButtonColors` class and its file are gone.\n- The colours are plain values: the group has no function. The lookup of the colours of a style is in `AppButton` (`forStyle`), the only code that knows `AppButtonStyle`, and `LightColors.kt` and `DarkColors.kt` write out every colour of every style, the disabled ones included.\n- `AppButton` and `ProvideAppDebugSettings` read the new names; `LightColors.kt` and `DarkColors.kt` build the group.\n\nThe look should not change. The Kotlin was not compiled here, so the build on CI is the test.",
+  "testing": [
+    "Open the settings pages and the gallery and check that the buttons keep their colours: the main action filled with the accent colour, the secondary buttons tinted, the text buttons without fill, and the delete button in the error colour.",
+    "Check a disabled button of each kind and that its text is still readable, in light and in dark.",
+    "Open the debug pages and check that their primary colour still matches the app."
+  ]
+}
