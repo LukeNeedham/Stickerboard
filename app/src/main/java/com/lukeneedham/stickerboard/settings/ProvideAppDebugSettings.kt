@@ -12,19 +12,19 @@ import com.lukeneedham.common.ui.ProvideDebugSettings
 @Composable
 fun ProvideAppDebugSettings(content: @Composable () -> Unit) {
 	val theme = AppTheme.current
-	val colors = theme.colors
+	val colors = theme.colors.app
 	ProvideDebugSettings(
 		theme = DebugTheme(
 			background = colors.background,
-			onBackground = colors.onBackground,
+			onBackground = colors.text.primary,
 			surface = colors.placeholder,
-			onSurface = colors.textMuted,
+			onSurface = colors.text.secondary,
 			primary = colors.primaryButton.background,
 			onPrimary = colors.primaryButton.content,
-			outline = colors.outline,
-			error = colors.error,
-			warning = colors.warning,
-			fontFamily = theme.fontFamily,
+			outline = colors.border,
+			error = colors.status.failed,
+			warning = colors.status.warning,
+			fontFamily = theme.typefaces.body,
 		),
 		content = content,
 	)

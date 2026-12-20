@@ -101,7 +101,7 @@ internal fun OnboardingPageContent(
 	Column(
 		modifier
 			.fillMaxSize()
-			.background(AppTheme.current.colors.background)
+			.background(AppTheme.current.colors.app.background)
 			// The only page without a Scaffold/TopAppBar of its own to absorb system bar insets -
 			// every other page gets this for free from Scaffold's default contentWindowInsets.
 			.windowInsetsPadding(WindowInsets.systemBars),
@@ -116,7 +116,7 @@ internal fun OnboardingPageContent(
 		Text(
 			text = stringResource(R.string.onboarding_step_label, pagerState.currentPage + 1, OnboardingPageConstants.PAGE_COUNT),
 			fontSize = 14.sp, lineHeight = 20.sp,
-			color = AppTheme.current.colors.textMuted,
+			color = AppTheme.current.colors.app.text.secondary,
 			textAlign = TextAlign.Center,
 			modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
 		)
@@ -210,19 +210,19 @@ private fun OnboardingFolderPage(
 					CircularProgressIndicator(
 						modifier = Modifier.size(20.dp),
 						strokeWidth = 2.dp,
-						color = AppTheme.current.colors.accent,
+						color = AppTheme.current.colors.app.accent,
 					)
 					Text(
 						text = stringResource(R.string.onboarding_folder_loading),
 						fontSize = 14.sp, lineHeight = 20.sp,
-						color = AppTheme.current.colors.textMuted,
+						color = AppTheme.current.colors.app.text.secondary,
 					)
 				}
 			} else if (loadedStickerCount != null) {
 				Text(
 					text = stringResource(R.string.onboarding_folder_loaded, loadedStickerCount),
 					fontSize = 14.sp, lineHeight = 20.sp,
-					color = AppTheme.current.colors.accent,
+					color = AppTheme.current.colors.app.accent,
 				)
 			}
 		}
@@ -234,7 +234,7 @@ private fun OnboardingHeading(text: String) {
 	Text(
 		text = text,
 		fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold,
-		color = AppTheme.current.colors.accent,
+		color = AppTheme.current.colors.app.accent,
 	)
 }
 

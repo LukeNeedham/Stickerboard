@@ -1,0 +1,11 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj234TYYkr7pnEE7WPzK",
+  "description": "Names the colours of the theme (`AppThemeValues.Colors`, its `app` and `keyboard` groups) for their use and groups the ones that belong together, as the Theme convention of ci-workflows asks (`docs/app-conventions.md`, *Theme*, see ci-workflows PR #118). Only names and nesting change, no value does.\n\n- `colors.app`: `onBackground` and `textMuted` are `text.primary` and `text.secondary`; `surface` and `onSurface` are `card.background` and `card.text`; `error` and `warning` are `status.failed` and `status.warning`; `outline` is `border`. `accent` has no partner and stays flat, as do `placeholder`, `scrim` and the button styles.\n- `colors.keyboard`: `bg` is `background`, `fg` is `text` (its only text colour), `accent` and `onAccent` are `accent.background` and `accent.text`; `pullHandle` is unchanged.\n- The groups are nested classes (`App.Text`, `App.Card`, `App.Status`, `Keyboard.Accent`), built in `LightColors.kt` and `DarkColors.kt`; the typeface is `AppThemeValues.Typefaces.body`.\n- `ProvideAppDebugSettings` is the one place that translates the app's names to the slot names of the library's `DebugTheme`.\n- Every page, the keyboard and the text field colours read the new names.\n\nThe look should not change. The Kotlin was not compiled here, so the build on CI is the test.",
+  "testing": [
+    "Open the settings pages and the gallery and check that backgrounds, titles, cards, dialogs, text and the delete (error) icons look as before, in light and in dark.",
+    "Open a text field (for example a pack name) and check that its text and border look as before, and that an invalid value shows the error colour.",
+    "Open the keyboard in any app and check that its background and icons look as before, in light and in dark, and that the navigation bar colour under it matches.",
+    "Open the debug pages (logs, crashes) and check that their colours still match the app."
+  ]
+}

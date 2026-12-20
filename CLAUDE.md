@@ -22,9 +22,10 @@
 ## Theme
 
 - There is one theme, `AppTheme { }` (`theme/AppTheme.kt`), and **there is no `MaterialTheme`**: never call it or read it. The UI reads
-  `AppTheme.current`: `.colors` (`AppColors`, named by use, e.g. `accent`, `textMuted`, `placeholder`, and one `AppButtonColors` per
-  button style), `.keyboardColors` (`KeyboardColors`, for the keyboard only) and `.fontFamily`. The two colour sets stay independent,
-  so restyling the settings pages can never change how the keyboard looks. A new use gets a new name in `AppColors`, not a borrowed slot.
+  `AppTheme.current`: `.colors` (`AppThemeValues.Colors`, in two groups: `.colors.app` for the settings pages and everything that is not the
+  keyboard, named by use, e.g. `accent`, `text.secondary`, `placeholder`, and one `AppButtonColors` per button style; and `.colors.keyboard` for the keyboard only)
+  and `.typefaces` (`AppThemeValues.Typefaces`, read as `typefaces.body`). Light and dark are `LightColors.kt` and `DarkColors.kt`. The two colour groups stay
+  independent, so restyling the settings pages can never change how the keyboard looks. A new use gets a new name in `AppThemeValues.Colors.App`, not a borrowed slot.
 - **No shared text styles**: the theme holds colours and the typeface only. Each `Text` sets its own `fontSize`, `lineHeight` and
   `fontWeight` inline.
 - **Buttons are `AppButton`** (`theme/AppButton.kt`) in one of the `AppButtonStyle`s (Primary, Secondary, Text, Destructive), each with one set
