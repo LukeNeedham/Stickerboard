@@ -59,6 +59,19 @@ class AppThemeValues(
 		}
 	}
 
+	/**
+	 * Every colour the keyboard IME's own Compose UI ([com.lukeneedham.stickerboard.keyboard.KeyboardView]) uses, read as
+	 * `AppTheme.current.keyboardColors`. Independent of [Colors], so restyling the settings UI can never change how the keyboard itself looks.
+	 */
+	@Immutable
+	data class KeyboardColors(
+		val background: Color,
+		val textPrimary: Color,
+		val accent: Color,
+		val onAccent: Color,
+		val pullHandle: Color,
+	)
+
 	/** Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`. */
 	@Immutable
 	class Typefaces(
