@@ -43,15 +43,27 @@ class AppThemeValues(
 			val status: Status,
 			/** Dims the page behind a sheet. */
 			val scrim: Color,
-			/** The main action on a page. */
-			val primaryButton: AppButtonColors,
-			/** Everything else that can be pressed. */
-			val secondaryButton: AppButtonColors,
-			/** A quiet action with no fill. */
-			val textButton: AppButtonColors,
-			/** A quiet action that deletes something. */
-			val destructiveButton: AppButtonColors,
+			val button: Button,
 		) {
+			@Immutable
+			data class Button(
+				/** The main action on a page. */
+				val primary: AppButtonColors,
+				/** Everything else that can be pressed. */
+				val secondary: AppButtonColors,
+				/** A quiet action with no fill. */
+				val text: AppButtonColors,
+				/** A quiet action that deletes something. */
+				val destructive: AppButtonColors,
+			) {
+				fun of(style: AppButtonStyle): AppButtonColors = when (style) {
+					AppButtonStyle.Primary -> primary
+					AppButtonStyle.Secondary -> secondary
+					AppButtonStyle.Text -> text
+					AppButtonStyle.Destructive -> destructive
+				}
+			}
+
 			@Immutable
 			data class Text(
 				val primary: Color,
@@ -72,13 +84,6 @@ class AppThemeValues(
 				/** Warnings (only the shared debug pages show it). */
 				val warning: Color,
 			)
-
-			fun button(style: AppButtonStyle): AppButtonColors = when (style) {
-				AppButtonStyle.Primary -> primaryButton
-				AppButtonStyle.Secondary -> secondaryButton
-				AppButtonStyle.Text -> textButton
-				AppButtonStyle.Destructive -> destructiveButton
-			}
 		}
 
 		/**

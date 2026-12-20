@@ -22,10 +22,12 @@ internal val LightColors = Color(0xFF171D1C).let { ink ->
 				warning = Color(0xFF7D5260),
 			),
 			scrim = Color(0x52000000),
-			primaryButton = buttonColors(Color(0xFF00696C), Color(0xFFFFFFFF), ink),
-			secondaryButton = buttonColors(Color(0xFFCCE8E7), Color(0xFF051F1F), ink),
-			textButton = buttonColors(Color.Transparent, Color(0xFF00696C), ink),
-			destructiveButton = buttonColors(Color.Transparent, Color(0xFFBA1A1A), ink),
+			button = AppThemeValues.Colors.App.Button(
+				primary = buttonColors(Color(0xFF00696C), Color(0xFFFFFFFF), ink),
+				secondary = buttonColors(Color(0xFFCCE8E7), Color(0xFF051F1F), ink),
+				text = buttonColors(Color.Transparent, Color(0xFF00696C), ink),
+				destructive = buttonColors(Color.Transparent, Color(0xFFBA1A1A), ink),
+			),
 		),
 		keyboard = AppThemeValues.Colors.Keyboard(
 			background = Color(0xFFFAFDFC),

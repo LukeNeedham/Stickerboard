@@ -39,7 +39,7 @@ fun AppButton(
 	enabled: Boolean = true,
 	compact: Boolean = false,
 ) {
-	val colors = AppTheme.current.colors.app.button(style)
+	val colors = AppTheme.current.colors.app.button.of(style)
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
