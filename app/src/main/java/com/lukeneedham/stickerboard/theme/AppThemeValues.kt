@@ -56,13 +56,6 @@ class AppThemeValues(
 				/** A quiet action that deletes something. */
 				val destructive: Style,
 			) {
-				fun of(style: AppButtonStyle): Style = when (style) {
-					AppButtonStyle.Primary -> primary
-					AppButtonStyle.Secondary -> secondary
-					AppButtonStyle.Text -> text
-					AppButtonStyle.Destructive -> destructive
-				}
-
 				/** The colours of one button style; the same four apply to every button of that style. */
 				@Immutable
 				data class Style(
@@ -70,17 +63,7 @@ class AppThemeValues(
 					val content: Color,
 					val disabledBackground: Color,
 					val disabledContent: Color,
-				) {
-					companion object {
-						/** A style from its [background] and [content]; the disabled colours follow from them and the text colour [ink]. */
-						fun from(background: Color, content: Color, ink: Color) = Style(
-							background = background,
-							content = content,
-							disabledBackground = if (background == Color.Transparent) background else ink.copy(alpha = 0.12f),
-							disabledContent = ink.copy(alpha = 0.38f),
-						)
-					}
-				}
+				)
 			}
 
 			@Immutable

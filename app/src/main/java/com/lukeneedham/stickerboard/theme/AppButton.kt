@@ -23,6 +23,14 @@ import androidx.compose.ui.unit.sp
 /** The few looks a button can have. Every button of a style has the same colours, from [AppThemeValues.Colors]. */
 enum class AppButtonStyle { Primary, Secondary, Text, Destructive }
 
+/** The colours of a button of this [style]. The colours know nothing of the styles: this is where the button maps one to the other. */
+private fun AppThemeValues.Colors.App.Button.forStyle(style: AppButtonStyle) = when (style) {
+	AppButtonStyle.Primary -> primary
+	AppButtonStyle.Secondary -> secondary
+	AppButtonStyle.Text -> text
+	AppButtonStyle.Destructive -> destructive
+}
+
 /** The smallest accessible touch target: every button is at least this tall. */
 private val BUTTON_MIN_HEIGHT = 48.dp
 
@@ -39,7 +47,7 @@ fun AppButton(
 	enabled: Boolean = true,
 	compact: Boolean = false,
 ) {
-	val colors = AppTheme.current.colors.app.button.of(style)
+	val colors = AppTheme.current.colors.app.button.forStyle(style)
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
