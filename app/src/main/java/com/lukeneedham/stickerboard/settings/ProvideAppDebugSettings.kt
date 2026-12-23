@@ -3,17 +3,17 @@ package com.lukeneedham.stickerboard.settings
 import com.lukeneedham.stickerboard.theme.AppTheme
 import androidx.compose.runtime.Composable
 import com.lukeneedham.common.ui.DebugTheme
-import com.lukeneedham.common.ui.ProvideDebugSettings
+import com.lukeneedham.common.ui.DebugRoot
 
 /**
- * [ProvideDebugSettings] with the shared library's debug pages themed to match the app's
+ * [DebugRoot] with the shared library's debug pages themed to match the app's
  * theme. Place it inside the app's theme, since it reads the colours and font from there.
  */
 @Composable
 fun ProvideAppDebugSettings(content: @Composable () -> Unit) {
 	val theme = AppTheme.current
 	val colors = theme.colors.app
-	ProvideDebugSettings(
+	DebugRoot(
 		theme = DebugTheme(
 			background = colors.background,
 			onBackground = colors.text.primary,

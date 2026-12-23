@@ -41,7 +41,7 @@
   maven repo is declared in `settings.gradle`; the version is in `app/build.gradle.kts`.
 - `App.onCreate` calls `DebugKit.init(DebugKitConfig(enabled = BuildConfig.DEBUG))`
   first, so the non-debuggable `perf` build has the debug UI off (crashes are still saved).
-- `Root` (called only by `MainActivity`) wraps the UI in `ProvideDebugSettings` (the library's single provider of debug composition
+- `Root` (called only by `MainActivity`) wraps the UI in `DebugRoot` (the library's single provider of debug composition
   locals). Keep it wrapped so a debug setting added to the library later reaches every screen; read them through
   `LocalDebugSettings` / `LocalAnimationSpeed`.
 - Log with `Logger.d/i/w/e(msg, throwable)` from `com.lukeneedham.common.logger`; never `Log`,
